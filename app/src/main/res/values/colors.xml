@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- 蓝色品牌色：更干净、更接近地图/运动类产品的视觉语言 -->
+    <color name="brand_primary">#2563EB</color>
+    <color name="brand_primary_dark">#1D4ED8</color>
+    <color name="brand_primary_light">#60A5FA</color>
+    <color name="brand_secondary">#0EA5E9</color>
+    <color name="brand_accent">#F59E0B</color>
+
+    <color name="ink">#0F172A</color>
+    <color name="ink_soft">#52607A</color>
+    <color name="ink_faint">#8A99B0</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_muted">#F4F7FD</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="line">#E4EAF5</color>
+    <color name="danger">#EF4444</color>
+    <color name="success">#16A34A</color>
+    <color name="warning">#F59E0B</color>
+    <color name="on_dark">#FFFFFF</color>
+    <color name="scrim">#66000000</color>
+
+    <color name="m3_primary">@color/brand_primary</color>
+    <color name="m3_on_primary">#FFFFFF</color>
+    <color name="m3_primary_container">#DBE7FF</color>
+    <color name="m3_on_primary_container">#0B2A6B</color>
+    <color name="m3_secondary">@color/brand_secondary</color>
+    <color name="m3_on_secondary">#FFFFFF</color>
+    <color name="m3_secondary_container">#E0F2FE</color>
+    <color name="m3_on_secondary_container">#05314A</color>
+    <color name="m3_surface">@color/surface</color>
+    <color name="m3_on_surface">@color/ink</color>
+    <color name="m3_surface_variant">@color/surface_muted</color>
+    <color name="m3_on_surface_variant">@color/ink_soft</color>
+    <color name="m3_outline">@color/line</color>
+    <color name="m3_error">@color/danger</color>
+    <color name="m3_on_error">#FFFFFF</color>
+</resources>

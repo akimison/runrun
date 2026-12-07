@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_muted"
+    android:orientation="vertical">
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.Run.Card"
+        android:layout_width="match_parent"
+        android:layout_height="238dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="12dp"
+        android:clipToOutline="true"
+        app:cardCornerRadius="28dp"
+        app:cardElevation="4dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <org.osmdroid.views.MapView
+                android:id="@+id/map_run"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <ImageButton
+                android:id="@+id/btn_back_run"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_margin="12dp"
+                android:background="@drawable/bg_stat_panel"
+                android:elevation="4dp"
+                android:src="@drawable/ic_back"
+                android:contentDescription="@string/run_title"
+                app:tint="@color/ink" />
+
+            <TextView
+                android:id="@+id/tv_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_margin="12dp"
+                android:background="@drawable/bg_pill_soft"
+                android:elevation="4dp"
+                android:paddingStart="14dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="8dp"
+                android:tag="accentSoft"
+                android:text="@string/run_idle"
+                android:textColor="@color/brand_primary_dark"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Run.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView style="@style/Widget.Run.StatLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/stat_distance" />
+                            <TextView android:id="@+id/tv_distance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00 km" android:textColor="@color/ink" android:textSize="30sp" android:textStyle="bold" android:letterSpacing="-0.02" />
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView style="@style/Widget.Run.StatLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/stat_time" />
+                            <TextView android:id="@+id/tv_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00" android:textColor="@color/ink" android:textSize="30sp" android:textStyle="bold" android:letterSpacing="-0.02" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:orientation="horizontal">
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView style="@style/Widget.Run.StatLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/stat_pace" />
+                            <TextView android:id="@+id/tv_pace" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="@color/ink" android:textSize="18sp" android:textStyle="bold" />
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView style="@style/Widget.Run.StatLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/stat_steps" />
+                            <TextView android:id="@+id/tv_steps" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="@color/ink" android:textSize="18sp" android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="14dp" android:background="@color/line" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_speed" android:contentDescription="@null" android:tag="accentIcon" app:tint="@color/brand_primary" />
+                        <TextView style="@style/Widget.Run.StatLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/stat_speed" />
+                        <TextView android:id="@+id/tv_speed" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="end" android:text="0.00 m/s" android:textColor="@color/ink" android:textSize="17sp" android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Run.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/section_gait" android:textColor="@color/ink" android:textSize="16sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_pill_soft" android:paddingStart="9dp" android:paddingTop="4dp" android:paddingEnd="9dp" android:paddingBottom="4dp" android:tag="accentSoft" android:text="@string/gait_live" android:textColor="@color/brand_primary_dark" android:textSize="10sp" android:textStyle="bold" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/gait_sensor" android:textColor="@color/ink_soft" android:textSize="14sp" />
+                        <TextView android:id="@+id/tv_sensor_cadence" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="10dp" android:tag="accentText" android:text="@string/gait_no_signal" android:textColor="@color/brand_primary_dark" android:textSize="15sp" android:textStyle="bold" />
+                        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switch_follow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/gait_follow" android:textSize="12sp" />
+                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="12dp" android:background="@color/line" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView style="@style/Widget.Run.StatLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/gait_accel" />
+                            <TextView android:id="@+id/tv_accel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="1.0 g" android:textColor="@color/ink" android:textSize="20sp" android:textStyle="bold" android:letterSpacing="-0.01" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView style="@style/Widget.Run.StatLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/gait_gyro" />
+                            <TextView android:id="@+id/tv_gyro" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="0 °/s" android:textColor="@color/ink" android:textSize="20sp" android:textStyle="bold" android:letterSpacing="-0.01" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <TextView android:id="@+id/tv_gait_event" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/gait_event_default" android:textColor="@color/ink_faint" android:textSize="12sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Run.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/section_cadence" android:textColor="@color/ink" android:textSize="16sp" android:textStyle="bold" />
+                    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:scrollbars="none">
+                        <LinearLayout android:id="@+id/preset_container" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" />
+                    </HorizontalScrollView>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/label_cadence" android:textColor="@color/ink_soft" android:textSize="14sp" />
+                        <TextView android:id="@+id/tv_cadence_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="accentText" android:text="150 步/分" android:textColor="@color/brand_primary_dark" android:textSize="14sp" android:textStyle="bold" />
+                    </LinearLayout>
+                    <com.google.android.material.slider.Slider android:id="@+id/slider_cadence" android:layout_width="match_parent" android:layout_height="wrap_content" android:valueFrom="80" android:valueTo="210" android:stepSize="1" android:value="150" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/label_stride" android:textColor="@color/ink_soft" android:textSize="14sp" />
+                        <TextView android:id="@+id/tv_stride_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="accentText" android:text="1.02 m" android:textColor="@color/brand_primary_dark" android:textSize="14sp" android:textStyle="bold" />
+                    </LinearLayout>
+                    <com.google.android.material.slider.Slider android:id="@+id/slider_stride" android:layout_width="match_parent" android:layout_height="wrap_content" android:valueFrom="0.5" android:valueTo="1.6" android:stepSize="0.01" android:value="1.02" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center_vertical" android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/label_altitude" android:textColor="@color/ink_soft" android:textSize="14sp" />
+                        <EditText android:id="@+id/et_altitude" android:layout_width="90dp" android:layout_height="wrap_content" android:gravity="end" android:inputType="numberDecimal" android:text="0" android:textSize="14sp" />
+                    </LinearLayout>
+                    <TextView android:id="@+id/tv_est_speed" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/bg_pill_soft" android:tag="accentSoft" android:paddingStart="14dp" android:paddingTop="10dp" android:paddingEnd="14dp" android:paddingBottom="10dp" android:textColor="@color/brand_primary_dark" android:textSize="13sp" android:textStyle="bold" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="14dp" android:background="@color/line" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="center_vertical" android:orientation="horizontal">
+                        <com.google.android.material.button.MaterialButton android:id="@+id/btn_recenter" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="0dp" android:paddingTop="10dp" android:paddingBottom="10dp" android:text="@string/btn_recenter" android:textSize="13sp" app:cornerRadius="18dp" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="end" android:text="@string/label_overlay" android:textColor="@color/ink_soft" android:textSize="14sp" />
+                        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switch_overlay" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface"
+        android:elevation="12dp"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="14dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn_start" style="@style/Widget.Run.PrimaryButton" android:tag="accent" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/btn_start_run" app:icon="@drawable/ic_play" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn_pause" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:text="@string/btn_pause_run" android:paddingTop="14dp" android:paddingBottom="14dp" app:cornerRadius="26dp" app:icon="@drawable/ic_pause" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn_stop" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:text="@string/btn_stop_run" android:paddingTop="14dp" android:paddingBottom="14dp" app:cornerRadius="26dp" app:icon="@drawable/ic_stop" />
+    </LinearLayout>
+</LinearLayout>

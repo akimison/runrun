@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/35985225/README.md) # run
+# run
 
 安卓虚拟定位 App：在地图上手绘路线或导入 KML，按拟人步频沿路线推进位置，支持悬浮窗后台运行。
 
@@ -71,4 +71,3 @@ Windows + MSYS / Git Bash 下路径含空格时加 `MSYS_NO_PATHCONV=1`。
 ## 上游
 
 基于 [LangQi99/dlut-FakeRun](https://github.com/LangQi99/dlut-FakeRun) 的 v0.1 原型继续开发，包名保持不变。
-README.md…]()
