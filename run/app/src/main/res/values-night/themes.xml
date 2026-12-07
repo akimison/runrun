@@ -1,0 +1,20 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.FakeGPS" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_primary_light</item>
+        <item name="colorOnPrimary">#0B1B36</item>
+        <item name="colorPrimaryContainer">#1E3A8A</item>
+        <item name="colorOnPrimaryContainer">#DBEAFE</item>
+        <item name="colorSecondary">#7DD3FC</item>
+        <item name="colorSecondaryContainer">#0B2E3D</item>
+        <item name="colorOnSecondaryContainer">#D6EEFA</item>
+        <item name="colorSurface">#0B1220</item>
+        <item name="colorOnSurface">#E6EDF5</item>
+        <item name="colorSurfaceVariant">#18233A</item>
+        <item name="colorOnSurfaceVariant">#A9B7C7</item>
+        <item name="colorOutline">#2A3A57</item>
+        <item name="colorError">#F87171</item>
+        <item name="android:statusBarColor">#060B16</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">#0B1220</item>
+    </style>
+</resources>
